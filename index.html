@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- 1. 基本設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOINONIA</title>
+  <meta name="theme-color" content="#386641">
+
+  <!-- 2. アイコン設定 -->
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+
+  <!-- 3. ホーム画面用設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KOINONIA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- 4. デザイン -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #F7F8F4;
+      font-family: sans-serif;
+      color: #386641;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+    }
+
+    .icon {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 28px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 20px 0 8px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .open-button {
+      display: block;
+      margin-top: 28px;
+      padding: 18px;
+      background: #386641;
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .guide {
+      margin-top: 24px;
+      color: #777;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 5. 入口ページ -->
+  <main class="container">
+
+    <img src="./icon.png" class="icon" alt="KOINONIA">
+
+    <h1>KOINONIA</h1>
+
+    <p>
+      恵みを分かち合う<br>
+      教会の食材共有アプリ
+    </p>
+
+    <a class="open-button" id="open-app">
+      アプリを開く
+    </a>
+
+    <p class="guide">
+      ホーム画面に追加すると<br>
+      アイコンからアクセスできます。
+    </p>
+
+  </main>
+
+  <!-- 6. アプリへの接続 -->
+  <script>
+    const APP_URL =
+      "https://script.google.com/macros/s/AKfycby4PvkMpWXc2_a5MkHIuozp3OrUKwsKnLGU3l5FujcVrAV8NQOX_elEgbpaYCSqDoz4/exec";
+
+    document.getElementById("open-app").href = APP_URL;
+
+    // ホーム画面から起動した場合は自動でアプリを開く
+    const isStandalone =
+      window.navigator.standalone === true ||
+      window.matchMedia("(display-mode: standalone)").matches;
+
+    if (isStandalone) {
+      window.location.replace(APP_URL);
+    }
+  </script>
+
+</body>
+</html>
